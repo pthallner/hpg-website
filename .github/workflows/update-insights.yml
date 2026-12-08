@@ -1,0 +1,35 @@
+# Checks the High Peaks Insights Substack once a day and refreshes the
+# article list on /insights/. It commits only when something changed, so
+# Netlify rebuilds the site only when there is a new or edited post.
+# It can also be run by hand from the repository's Actions tab.
+name: Update Insights from Substack
+
+on:
+  schedule:
+    - cron: "17 12 * * *"   # daily, about 7:17 a.m. Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-insights
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh the article list from Substack
+        run: python3 scripts/update_insights.py --fetch
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet; then
+            echo "No new or edited posts."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Insights: update from Substack"
+          git push

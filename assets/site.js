@@ -23,26 +23,51 @@
     i.value = window.location.pathname;
   });
 
-  // Insights category filter. Buttons only appear when there is more than one category.
+  // Insights topic filter. Each article carries one or more tags in data-tags.
+  // Buttons appear only when there is more than one tag to choose from.
   var list = document.querySelector('[data-posts]');
   var bar = document.querySelector('[data-filters]');
   if (list && bar) {
-    var items = Array.prototype.slice.call(list.querySelectorAll('li[data-cat]'));
-    var cats = [];
-    items.forEach(function (li) { if (cats.indexOf(li.dataset.cat) < 0) cats.push(li.dataset.cat); });
-    if (cats.length > 1) {
-      ['All'].concat(cats).forEach(function (c, i) {
+    var items = Array.prototype.slice.call(list.querySelectorAll('li[data-tags]'));
+    var tags = [];
+    items.forEach(function (li) {
+      (li.dataset.tags || '').split('|').forEach(function (t) { if (t && tags.indexOf(t) < 0) tags.push(t); });
+    });
+    if (tags.length > 1) {
+      ['All'].concat(tags).forEach(function (t, i) {
         var b = document.createElement('button');
         b.type = 'button';
-        b.textContent = c;
+        b.textContent = t;
         b.setAttribute('aria-pressed', i === 0 ? 'true' : 'false');
         b.addEventListener('click', function () {
           bar.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
           b.setAttribute('aria-pressed', 'true');
-          items.forEach(function (li) { li.hidden = !(c === 'All' || li.dataset.cat === c); });
+          items.forEach(function (li) {
+            li.hidden = !(t === 'All' || (li.dataset.tags || '').split('|').indexOf(t) >= 0);
+          });
         });
         bar.appendChild(b);
       });
     }
+  }
+
+  // High Peaks Insights signup: record it with the site (it then reaches Attio),
+  // then open Substack with the email filled in so one click confirms it.
+  var sub = document.getElementById('subscribe-form');
+  if (sub) {
+    sub.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var email = (sub.querySelector('input[name="email"]') || {}).value || '';
+      var go = function () {
+        window.location.href = sub.dataset.substack + '?email=' + encodeURIComponent(email);
+      };
+      var btn = sub.querySelector('button[type="submit"]');
+      if (btn) { btn.disabled = true; btn.textContent = 'Opening Substack'; }
+      fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams(new FormData(sub)).toString()
+      }).then(go, go);
+    });
   }
 })();

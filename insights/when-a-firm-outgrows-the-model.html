@@ -79,9 +79,10 @@
   <div class="wrap subscribe">
     <div>
       <h2>High Peaks Insights</h2>
-      <p class="small" style="margin-top:16px">High Peaks Insights arrives twice a month. Paul writes it for managing partners and the people who run their firms, about how professional services firms are organized and how they change.</p>
+      <p class="small" style="margin-top:16px">High Peaks Insights is published twice a month on Substack for managing partners and the leaders who run their firms. Each issue covers how professional services firms are organized and how they change.</p>
+      <p class="small muted">After you enter your email, Substack opens with it filled in. One click there confirms your subscription.</p>
     </div>
-    <form class="form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" action="/subscribed.html">
+    <form class="form" id="subscribe-form" name="newsletter" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-netlify-recaptcha="true" action="/subscribed.html" data-substack="https://highpeaksinsights.substack.com/subscribe">
       <input type="hidden" name="form-name" value="newsletter">
       <input type="hidden" name="source" value="" data-auto>
       <input type="hidden" name="list" value="High Peaks Insights">
@@ -91,7 +92,7 @@
         <label>Work email <input type="email" name="email" autocomplete="email" required></label>
       </div>
       <div data-netlify-recaptcha="true"></div>
-      <button class="btn" type="submit">Subscribe</button>
+      <button class="btn" type="submit">Subscribe on Substack</button>
     </form>
   </div>
 </section>

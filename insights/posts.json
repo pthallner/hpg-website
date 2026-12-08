@@ -1,0 +1,46 @@
+{
+  "_how_to_use": [
+    "This file decides which articles appear on highpeaksgroup.com/insights/ and how they are tagged.",
+    "New Substack posts published on or after show_substack_posts_from appear automatically, tagged with default_tags.",
+    "To tag a Substack post, add its slug (the last part of its Substack link) under substack with a list of tags.",
+    "To hide a post, set \"show\": false. To show an older post, add it with \"show\": true.",
+    "Tags should come from the tags list below so the filter buttons stay tidy."
+  ],
+  "substack_feed": "https://highpeaksinsights.substack.com/feed",
+  "show_substack_posts_from": "2026-11-01",
+  "tags": ["Operating model", "Decision rights", "Partner time", "Growth", "Client service", "Technology"],
+  "default_tags": ["Operating model"],
+  "substack": {
+    "clients-feel-your-staffing-model": { "tags": ["Operating model", "Client service"] },
+    "the-frame-under-the-fixes": { "tags": ["Operating model"] }
+  },
+  "site_articles": [
+    {
+      "slug": "when-a-firm-outgrows-the-model",
+      "title": "When a firm outgrows the model that built it",
+      "summary": "Partners often read structural problems as people problems. The signs look similar, and the fixes are very different.",
+      "url": "/insights/when-a-firm-outgrows-the-model.html",
+      "image": "/assets/photos/insight-outgrows.jpg",
+      "date": null,
+      "tags": ["Growth"]
+    },
+    {
+      "slug": "decision-rights-partner-time",
+      "title": "Decision rights are the quiet tax on partner time",
+      "summary": "Unclear ownership slows a growing firm down. Mapping who decides is how partners get their time back.",
+      "url": "/insights/decision-rights-partner-time.html",
+      "image": "/assets/photos/insight-decision-rights.jpg",
+      "date": null,
+      "tags": ["Decision rights", "Partner time"]
+    },
+    {
+      "slug": "why-technology-rarely-fixes-structure",
+      "title": "Why technology rarely fixes a structural problem",
+      "summary": "New systems, offsites, and bonus pools rarely change the operating model they sit on.",
+      "url": "/insights/why-technology-rarely-fixes-structure.html",
+      "image": "/assets/photos/insight-technology.jpg",
+      "date": null,
+      "tags": ["Technology", "Operating model"]
+    }
+  ]
+}
