@@ -391,3 +391,10 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.012em; }
 @media (max-width: 820px) {
   .photo-head { background-image: linear-gradient(rgba(26,54,93,0.88), rgba(26,54,93,0.88)), var(--photo); background-size: cover, cover; background-position: center, var(--photo-pos, right center); }
 }
+
+/* Numbered steps on a light background (Firm Evaluation: how it runs) */
+.steps-light { margin-top: 8px; }
+.steps-light li { border-top-color: var(--rule-strong); }
+.steps-light li::before { color: var(--sage-ink); }
+.steps-light h3 { color: var(--navy); }
+.steps-light p { color: var(--charcoal); }
