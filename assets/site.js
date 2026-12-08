@@ -70,4 +70,11 @@
       }).then(go, go);
     });
   }
+
+  // Booking form: show a short note when a firm is below the size range
+  var size = document.querySelector('select[name="firm_size"]');
+  var note = document.getElementById('size-note');
+  if (size && note) {
+    size.addEventListener('change', function () { note.hidden = size.value !== 'Under 50 people'; });
+  }
 })();

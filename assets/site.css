@@ -416,3 +416,12 @@ h3 { font-size: 22px; line-height: 1.25; letter-spacing: -0.012em; }
 .tags li { font-size: 12px; font-weight: 600; color: var(--sage-ink); background: rgba(104, 160, 99, 0.12); border-radius: 999px; padding: 3px 10px; }
 @media (max-width: 980px) { .post-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 640px) { .post-grid { grid-template-columns: 1fr; } }
+
+/* "Best for" lists on the homepage offer cards */
+.bestfor-label { font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--sage-ink); margin: 18px 0 8px; }
+.bestfor { margin: 0 0 20px; padding-left: 1.1em; font-size: 16px; line-height: 1.5; }
+.bestfor li { margin-bottom: 6px; }
+.bestfor li::marker { color: var(--sage); }
+
+/* Booking form: note for firms below the size range */
+.size-note { background: var(--paper); border-left: 3px solid var(--sage); padding: 14px 18px; font-size: 15px; line-height: 1.55; margin: 0; border-radius: 0 4px 4px 0; }
